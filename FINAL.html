@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+<title>ChosiBags | Customize Your Bag</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: "Lucida Console", monospace;
+    background-color: #f9f6f1;
+    scroll-behavior: smooth;
+}
+
+/* NAVIGATION */
+nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 40px; background: #6D4C41; color: white;
+    position: sticky; top: 0; z-index: 1000;
+}
+nav a {
+    color: white; text-decoration: none; margin: 0 15px; font-size: 22px;
+}
+
+/* HERO */
+.hero {
+    background: linear-gradient(to bottom, #8D6E63, #6D4C41);
+    padding: 130px 20px; text-align: center; color: white;
+}
+.hero h1 { font-size: 70px; margin-bottom: 10px; }
+.hero p { font-size: 28px; }
+.btn-primary {
+    margin-top: 20px; padding: 12px 28px; background: #4E342E;
+    color: white; border: none; font-size: 26px; cursor: pointer;
+    border-radius: 10px;
+}
+
+/* SECTIONS */
+.section { padding: 80px 40px; text-align: center; }
+.section h2 { font-size: 55px; }
+.section p { font-size: 28px; max-width: 800px; margin: auto; }
+
+/* CAROUSEL */
+.carousel {
+    position: relative;
+    max-width: 900px;
+    margin: 50px auto;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+.carousel img {
+    width: 100%;
+    display: none;
+    border-radius: 15px;
+}
+.carousel img.active { display: block; }
+.carousel-dots {
+    text-align: center; margin-top: 15px;
+}
+.carousel-dots span {
+    display: inline-block;
+    width: 14px; height: 14px;
+    margin: 5px;
+    background: #bbb;
+    border-radius: 50%;
+    cursor: pointer;
+}
+.carousel-dots span.active { background: #6D4C41; }
+
+/* ORDER FORM */
+.order-container {
+    max-width: 750px;
+    margin: 40px auto;
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+.order-container select, 
+.order-container input, 
+.order-container textarea {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    border-radius: 8px;
+    border: 2px solid #ccc;
+    font-size: 22px;
+}
+.order-container button {
+    margin-top: 20px;
+    padding: 14px;
+    background: #6D4C41;
+    color: white;
+    border: none;
+    font-size: 26px;
+    cursor: pointer;
+    border-radius: 10px;
+}
+
+/* ORDER SUMMARY */
+#orderSummary {
+    margin-top: 40px;
+    background: #f1e7dc;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: left;
+    font-size: 22px;
+    line-height: 1.6em;
+}
+
+/* FOOTER */
+footer {
+    background: #4E342E;
+    color: white;
+    padding: 25px;
+    text-align: center;
+    font-size: 24px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="logo">ChosiBags</div>
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#bags">Bags</a>
+        <a href="#order">Order</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+    <h1>Welcome to ChosiBags</h1>
+    <p>You Choose, We Create</p>
+    <button class="btn-primary" onclick="location.href='#bags'">Customize Your Bag</button>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+    <h2>About Us</h2>
+    <p>We craft premium-quality bags that match your lifestyle — from students to professionals, athletes and more.</p>
+    <p>Check out our latest updates and packages here: 
+        <a href="https://chat.google.com/dm/26EYYiAAAAE/oiQKNldB5GQ/oiQKNldB5GQ?cls=10" target="_blank" style="color:#6D4C41; text-decoration:underline;">
+        Visit our Channel
+        </a>
+    </p>
+</section>
+
+<!-- BAG CUSTOMIZATION -->
+<section id="bags" class="section">
+    <h2>Bag Customization</h2>
+    <p>Choose your preferred bag material and design type.</p>
+
+    <div class="order-container">
+        <label for="bagMaterial">Select Material:</label>
+        <select id="bagMaterial">
+            <option value="">-- Select Material --</option>
+            <option>Leather</option>
+            <option>Canvas</option>
+            <option>Nylon</option>
+            <option>Polyester</option>
+            <option>Eco-friendly Fabric</option>
+        </select>
+
+        <label for="bagType">Select Bag Type:</label>
+        <select id="bagType">
+            <option value="">-- Select Bag Type --</option>
+            <option>Duffel Bag</option>
+            <option>Sports Bag</option>
+            <option>Tote Bag</option>
+            <option>Backpack</option>
+            <option>Messenger Bag</option>
+            <option>Travel Bag</option>
+        </select>
+
+        <textarea id="bagCustomization" rows="3" placeholder="Describe color, size, or special customization details (optional)"></textarea>
+    </div>
+
+    <!-- Bag Carousel -->
+    <div class="carousel">
+        <img src="https://via.placeholder.com/900x500?text=Duffel+Bag" class="active">
+        <img src="https://via.placeholder.com/900x500?text=Sports+Bag">
+        <img src="https://via.placeholder.com/900x500?text=Tote+Bag">
+        <img src="https://via.placeholder.com/900x500?text=Backpack">
+        <img src="https://via.placeholder.com/900x500?text=Messenger+Bag">
+    </div>
+    <div class="carousel-dots"></div>
+</section>
+
+<!-- ORDER FORM -->
+<section id="order" class="section">
+    <h2>Place Your Order</h2>
+    <p>Select your package and add customization details.</p>
+
+    <div class="order-container">
+        <form id="orderForm">
+            <label for="package">Choose Package:</label>
+            <select id="package" required>
+                <option value="">-- Select Package --</option>
+                <option value="athlete">Athlete Package</option>
+                <option value="professional">Professional Package</option>
+                <option value="student">Student Package</option>
+                <option value="others">Others</option>
+                <option value="custom">Fully Custom Package</option>
+            </select>
+
+            <!-- Athlete -->
+            <div id="athleteFields" style="display:none;">
+                <input type="text" id="sport" placeholder="What sport do you play?" />
+                <textarea id="athleteAddons" rows="3" placeholder="Add-ons (e.g., bottle holder, shoe compartment)"></textarea>
+            </div>
+
+            <!-- Professional -->
+            <div id="professionalFields" style="display:none;">
+                <input type="text" id="job" placeholder="What is your profession?" />
+                <textarea id="professionalAddons" rows="3" placeholder="Add-ons (e.g., laptop sleeve, document organizer)"></textarea>
+            </div>
+
+            <!-- Student -->
+            <div id="studentFields" style="display:none;">
+                <label for="gradeLevel">Select Grade Level:</label>
+                <select id="gradeLevel">
+                    <option value="">-- Select Grade Level --</option>
+                    <option>Kindergarten</option>
+                    <option>Elementary</option>
+                    <option>Middle School</option>
+                    <option>High School</option>
+                    <option>College</option>
+                </select>
+                <textarea id="studentAddons" rows="3" placeholder="Add-ons (e.g., book compartment, rain cover)"></textarea>
+            </div>
+
+            <!-- Others -->
+            <div id="othersFields" style="display:none;">
+                <input type="text" id="otherPurpose" placeholder="What is the purpose of your bag?" />
+                <textarea id="otherAddons" rows="3" placeholder="Add-ons (e.g., hidden pocket, strap tag)"></textarea>
+            </div>
+
+            <!-- Fully Custom -->
+            <div id="customFields" style="display:none;">
+                <input type="text" id="customColor" placeholder="Preferred Color(s)" />
+                <select id="customMaterial">
+                    <option value="">-- Select Material --</option>
+                    <option>Leather</option>
+                    <option>Canvas</option>
+                    <option>Nylon</option>
+                    <option>Polyester</option>
+                </select>
+                <select id="customBagType">
+                    <option value="">-- Select Bag Type --</option>
+                    <option>Duffel Bag</option>
+                    <option>Sports Bag</option>
+                    <option>Tote Bag</option>
+                    <option>Backpack</option>
+                    <option>Messenger Bag</option>
+                </select>
+                <textarea id="customDetails" rows="3" placeholder="Other custom details (e.g., logo placement, compartments)"></textarea>
+            </div>
+
+            <!-- Customization -->
+            <textarea id="customization" rows="3" placeholder="Additional customization details (embroidery, etc.)"></textarea>
+
+            <button type="submit">Submit Order</button>
+        </form>
+
+        <!-- ORDER SUMMARY -->
+        <div id="orderSummary">
+            <h3>Order Summary</h3>
+            <p><strong>Package:</strong> <span id="summaryPackage">None selected</span></p>
+            <p><strong>Details:</strong> <span id="summaryDetails">—</span></p>
+            <p><strong>Add-ons:</strong> <span id="summaryAddons">—</span></p>
+            <p><strong>Customization:</strong> <span id="summaryCustomization">—</span></p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2025 CHOSI — All Rights Reserved
+</footer>
+
+<script>
+/* IMAGE CAROUSEL */
+const images = document.querySelectorAll(".carousel img");
+const dotsContainer = document.querySelector(".carousel-dots");
+let index = 0;
+
+images.forEach((_, i) => {
+    const dot = document.createElement("span");
+    dot.addEventListener("click", () => showSlide(i));
+    dotsContainer.appendChild(dot);
+});
+const dots = document.querySelectorAll(".carousel-dots span");
+dots[0].classList.add("active");
+
+function showSlide(i) {
+    images[index].classList.remove("active");
+    dots[index].classList.remove("active");
+    index = (i + images.length) % images.length;
+    images[index].classList.add("active");
+    dots[index].classList.add("active");
+}
+setInterval(() => showSlide(index + 1), 5000);
+
+/* ORDER FORM LOGIC */
+const packageSelect = document.getElementById("package");
+const fields = {
+    athlete: document.getElementById("athleteFields"),
+    professional: document.getElementById("professionalFields"),
+    student: document.getElementById("studentFields"),
+    others: document.getElementById("othersFields"),
+    custom: document.getElementById("customFields")
+};
+const summaryPackage = document.getElementById("summaryPackage");
+const summaryDetails = document.getElementById("summaryDetails");
+const summaryAddons = document.getElementById("summaryAddons");
+const summaryCustomization = document.getElementById("summaryCustomization");
+
+packageSelect.addEventListener("change", function() {
+    Object.values(fields).forEach(f => f.style.display = "none");
+    if (fields[this.value]) fields[this.value].style.display = "block";
+    updateSummary();
+});
+
+document.querySelectorAll("#orderForm input, #orderForm textarea, #orderForm select")
+.forEach(input => input.addEventListener("input", updateSummary));
+
+function updateSummary() {
+    const pkg = packageSelect.value;
+    summaryPackage.textContent = pkg ? pkg.charAt(0).toUpperCase() + pkg.slice(1) + " Package" : "None selected";
+    
+    let details = "—", addons = "—";
+    if (pkg === "athlete") {
+        details = document.getElementById("sport").value || "—";
+        addons = document.getElementById("athleteAddons").value || "—";
+    } else if (pkg === "professional") {
+        details = document.getElementById("job").value || "—";
+        addons = document.getElementById("professionalAddons").value || "—";
+    } else if (pkg === "student") {
+        details = document.getElementById("gradeLevel").value || "—";
+        addons = document.getElementById("studentAddons").value || "—";
+    } else if (pkg === "others") {
+        details = document.getElementById("otherPurpose").value || "—";
+        addons = document.getElementById("otherAddons").value || "—";
+    } else if (pkg === "custom") {
+        details = `Color: ${document.getElementById("customColor").value || "—"}, Material: ${document.getElementById("customMaterial").value || "—"}, Type: ${document.getElementById("customBagType").value || "—"}`;
+        addons = document.getElementById("customDetails").value || "—";
+    }
+
+    summaryDetails.textContent = details;
+    summaryAddons.textContent = addons;
+    summaryCustomization.textContent = document.getElementById("customization").value || "—";
+}
+
+document.getElementById("orderForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    updateSummary();
+    alert("✅ Order submitted successfully! Please check your summary for details.");
+    this.reset();
+    Object.values(fields).forEach(f => f.style.display = "none");
+    updateSummary();
+});
+</script>
+</body>
+</html>
